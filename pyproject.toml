@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anyisp"
+version = "0.1.0"
+description = "Device-agnostic modular Neural ISP for heterogeneous CMOS sensors"
+readme = "DESIGN.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.3",
+    "torchvision>=0.18",
+    "rawpy>=0.19",
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "tqdm>=4.66",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

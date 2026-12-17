@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0A0C10">
+
+    <!-- Top bar: camera picker + active device profile -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="6dp"
+        android:background="#141821">
+
+        <Spinner
+            android:id="@+id/spinnerCamera"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:backgroundTint="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvProfileBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:text="Tier 0"
+            android:textColor="#E6EDF3"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:background="#2B3342" />
+    </LinearLayout>
+
+    <!-- Live GLES 3.0 Viewfinder Canvas -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000">
+
+        <android.opengl.GLSurfaceView
+            android:id="@+id/glSurfaceView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Live FPS / GPU / 3A HUD -->
+        <TextView
+            android:id="@+id/tvHud"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="5dp"
+            android:background="#AA000000"
+            android:text="GLES 3.0 initializing..."
+            android:textColor="#E6EDF3"
+            android:textSize="11sp"
+            android:fontFamily="monospace" />
+
+        <TextView
+            android:id="@+id/tvSplitHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="8dp"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:background="#AA000000"
+            android:text="LEFT: Raw Sensor  |  RIGHT: AnyISP GLES 3.0 (drag to slide)"
+            android:textColor="#00E5FF"
+            android:textSize="11sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Compact Live ISP Controls Deck -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="10dp"
+        android:background="#141821">
+
+        <!-- Toggle row: Quality / LSC / LUT / AWB / Split -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnMode"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:padding="0dp"
+                android:text="HQ 5x5"
+                android:textAllCaps="false"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#1F6FEB" />
+
+            <Button
+                android:id="@+id/btnLsc"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:padding="0dp"
+                android:text="LSC ON"
+                android:textAllCaps="false"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#238636" />
+
+            <Button
+                android:id="@+id/btnLut"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:padding="0dp"
+                android:text="LUT:Nat"
+                android:textAllCaps="false"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#238636" />
+
+            <Button
+                android:id="@+id/btnAwb"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:padding="0dp"
+                android:text="AWB:ISP"
+                android:textAllCaps="false"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#238636" />
+
+            <Button
+                android:id="@+id/btnSplit"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:padding="0dp"
+                android:text="Split"
+                android:textAllCaps="false"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2B3342" />
+        </LinearLayout>
+
+        <!-- Sliders + Snapshot button -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvEv"
+                        android:layout_width="68dp"
+                        android:layout_height="wrap_content"
+                        android:text="EV  0.0"
+                        android:textColor="#C9D1D9"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace" />
+
+                    <SeekBar
+                        android:id="@+id/seekEv"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvContrast"
+                        android:layout_width="68dp"
+                        android:layout_height="wrap_content"
+                        android:text="CTR 1.0"
+                        android:textColor="#C9D1D9"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace" />
+
+                    <SeekBar
+                        android:id="@+id/seekContrast"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:max="150"
+                        android:progress="100" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnSnap"
+                android:layout_width="76dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="8dp"
+                android:text="SNAP"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:backgroundTint="#1F6FEB" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,123 @@
+package org.anyisp.capture
+
+enum class CaptureMode {
+    DARK_SWEEP,
+    FLATFIELD_WHITE,
+    GRAY_ROI,
+    STANDARD,
+    MULTI_EXTRA,
+}
+
+data class ChecklistItem(
+    val index: Int,
+    val categoryId: String,
+    val title: String,
+    val shortTitle: String,
+    val instruction: String,
+    val mode: CaptureMode,
+    val optional: Boolean = false,
+)
+
+object CaptureChecklist {
+    val items: List<ChecklistItem> = listOf(
+        ChecklistItem(
+            index = 1,
+            categoryId = "dark_sweep",
+            title = "1. Dark Frames (Auto Gain Sweep)",
+            shortTitle = "1. Dark Sweep",
+            instruction = "Cover the lens completely (place phone face-down on a dark cloth/table). Tap Capture to automatically take 4 shots across gain levels.",
+            mode = CaptureMode.DARK_SWEEP,
+            optional = false,
+        ),
+        ChecklistItem(
+            index = 2,
+            categoryId = "flatfield_white",
+            title = "2. Uniform White Flat-Field (LSC)",
+            shortTitle = "2. White Flat-Field",
+            instruction = "Hold white paper against a bright window or press lens gently against a blank white screen (out of focus). Adjust EV if peak >85%.",
+            mode = CaptureMode.FLATFIELD_WHITE,
+            optional = false,
+        ),
+        ChecklistItem(
+            index = 3,
+            categoryId = "gray_patch",
+            title = "3. Gray / White Reference Area",
+            shortTitle = "3. Gray Area",
+            instruction = "Point at a neutral white/gray paper or wall in normal light. Drag or tap the cyan box over the neutral area, then tap Capture.",
+            mode = CaptureMode.GRAY_ROI,
+            optional = false,
+        ),
+        ChecklistItem(
+            index = 4,
+            categoryId = "color_chart",
+            title = "4. Color Target (Optional)",
+            shortTitle = "4. Color Target (Opt)",
+            instruction = "Optional: point at a ColorChecker or sRGB 24-patch chart on a screen in a dim room. Tap Capture, or tap Skip.",
+            mode = CaptureMode.STANDARD,
+            optional = true,
+        ),
+        ChecklistItem(
+            index = 5,
+            categoryId = "scene_daylight",
+            title = "5. Outdoor / Daylight Scene",
+            shortTitle = "5. Daylight",
+            instruction = "Shoot a normal outdoor or bright window-lit scene (trees, buildings, sky, varied colors).",
+            mode = CaptureMode.STANDARD,
+            optional = false,
+        ),
+        ChecklistItem(
+            index = 6,
+            categoryId = "scene_indoor_warm",
+            title = "6. Indoor Warm Lamp",
+            shortTitle = "6. Indoor Warm",
+            instruction = "Shoot an indoor scene lit by a warm tungsten/warm-white lamp.",
+            mode = CaptureMode.STANDARD,
+            optional = false,
+        ),
+        ChecklistItem(
+            index = 7,
+            categoryId = "scene_indoor_led",
+            title = "7. Indoor White LED / Office",
+            shortTitle = "7. Indoor LED",
+            instruction = "Shoot an indoor scene under cool/neutral white LED or fluorescent lights.",
+            mode = CaptureMode.STANDARD,
+            optional = false,
+        ),
+        ChecklistItem(
+            index = 8,
+            categoryId = "scene_backlit_hdr",
+            title = "8. Backlit / High Contrast",
+            shortTitle = "8. Backlit HDR",
+            instruction = "Shoot a scene containing both very bright highlights (window/sky) and dark indoor shadows.",
+            mode = CaptureMode.STANDARD,
+            optional = false,
+        ),
+        ChecklistItem(
+            index = 9,
+            categoryId = "scene_lowlight",
+            title = "9. Low Light / Dim Room",
+            shortTitle = "9. Low Light",
+            instruction = "Shoot a dim room or night scene to test high-gain denoising and shadow banding.",
+            mode = CaptureMode.STANDARD,
+            optional = false,
+        ),
+        ChecklistItem(
+            index = 10,
+            categoryId = "scene_text_detail",
+            title = "10. Fine Text / Patterns",
+            shortTitle = "10. Fine Text",
+            instruction = "Shoot printed text, fine fabric, or a grid pattern to test demosaicing sharpness and moire.",
+            mode = CaptureMode.STANDARD,
+            optional = false,
+        ),
+        ChecklistItem(
+            index = 11,
+            categoryId = "extra",
+            title = "11. Extra / Free Shots (Optional)",
+            shortTitle = "11. Extra Shots (Opt)",
+            instruction = "Take any extra scenes you want (skin tones, neon signs, multiple shots). Tap Capture as many times as needed.",
+            mode = CaptureMode.MULTI_EXTRA,
+            optional = true,
+        ),
+    )
+}

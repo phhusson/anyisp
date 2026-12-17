@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+
+# Datasets & training outputs (root-anchored so src/anyisp/data/ is tracked!)
+/data/
+/checkpoints/
+/runs/
+/exports/
+/captures/
+/sessions/
+*.raw16
+*.dng
+*.DNG
+*.exr
+*.pt
+*.pth
+*.onnx
+
+# Local SDK / Gradle toolchains
+.tools/
+
+# Android / Gradle
+android-capture-kit/.gradle/
+android-capture-kit/build/
+android-capture-kit/app/build/
+android-capture-kit/local.properties
+android-capture-kit/.idea/
+android-capture-kit/*.iml
+android-viewfinder/.gradle/
+android-viewfinder/build/
+android-viewfinder/app/build/
+android-viewfinder/local.properties
+android-viewfinder/.idea/
+android-viewfinder/*.iml
+*.keystore
+*.jks
+*.apk
+*.aab
